@@ -1,0 +1,39 @@
+# Juice Shop catalog test data.
+#
+# Anchored to the v20.0.0 seed dataset of the local Juice Shop instance at
+# http://127.0.0.1:3000. If the seed is regenerated with different products,
+# every assertion that names a product, price, or count below must be
+# re-baselined. See specs/bdd/markdown/anonymous_product_browsing.md
+# Assumptions section.
+
+catalog:
+  expected_total: 46
+  default_page_size: 15
+  items_per_page_options:
+    - "15"
+    - "30"
+    - "45"
+    - "60"
+
+  # Heading on #/ (no query) and on #/search (no query)
+  default_heading: "All Products"
+
+  # First product on page 1; opening it should produce the detail dialog
+  # asserted by APB-108.
+  known_product:
+    name: "Apple Juice (1000ml)"
+    price_text: "1.99¤"
+    description: "The all-time classic."
+    reviews_count: 2
+
+  # The 46th product is the only item on the last page (page 4 of size 15).
+  last_page_product: "Woodruff Syrup \"Forest Master X-Treme\""
+
+  # APB-110 / APB-111 anchor data
+  search:
+    query: "apple"
+    expected_total: 3
+    expected_results:
+      - "Apple Juice (1000ml)"
+      - "Apple Pomace"
+      - "Pineapple Juice (1000ml)"

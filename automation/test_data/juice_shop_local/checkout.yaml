@@ -1,0 +1,98 @@
+# Juice Shop checkout test data.
+#
+# Anchored to the v20.0.0 seed dataset of the local Juice Shop instance at
+# http://127.0.0.1:3000 with bender as the authenticated user. If the seed
+# is regenerated with different items/address/card, every assertion that
+# names a literal price, product, address, or card below must be re-
+# baselined. See specs/bdd/markdown/checkout_workflow.md Assumptions.
+
+# Bender is a publicly documented Juice Shop seed account (users.yml).
+# Same rationale as test_data/local/users.yaml (SauceDemo).
+auth:
+  bender:
+    email: bender@juice-sh.op
+    password: OhG0dPlease1nsertLiquor!
+
+# Bender's seeded basket as set up by the API reseed fixture.
+#
+# This is INTENTIONALLY divergent from the BDD spec's "freshly-seeded
+# bender" basket. The original seed includes "Best Juice Shop Salesman
+# Artwork" (id 42), which has a stock count of 1. As soon as any order is
+# placed on the local instance that includes that product (e.g. the MCP
+# checkout-workflow exploration session), the item goes to 0 stock and the
+# API rejects subsequent add-to-basket attempts with
+# "We are out of stock! Sorry for the inconvenience.". Restarting Juice
+# Shop re-seeds the DB, but that requires manual operator action.
+#
+# To keep the automation self-sufficient on a previously-used instance,
+# this fixture substitutes "Apple Juice (1000ml)" (id 1, in-stock) for
+# the Salesman Artwork. The COUNT (4) and the QUALITATIVE assertions
+# (badge equals row count, four-row Order Summary table, Total Price row
+# matches the per-item sum) are preserved; the literal Total Price string
+# is recomputed to the new sum.
+basket:
+  expected_total_items: 4
+  expected_total_currency: "60.46¤"
+  bonus_points: 6  # 10% of total, rounded down
+  items:
+    - product_id: 1
+      name: "Apple Juice (1000ml)"
+      quantity: 1
+      price_text: "1.99¤"
+    - product_id: 4
+      name: "Raspberry Juice (1000ml)"
+      quantity: 1
+      price_text: "4.99¤"
+    - product_id: 19
+      name: "OWASP Juice Shop Hoodie"
+      quantity: 1
+      price_text: "49.99¤"
+    - product_id: 51
+      name: "Berry Juice (1000ml)"
+      quantity: 1
+      price_text: "3.49¤"
+
+# Bender's pre-seeded delivery address.
+address:
+  recipient: "Bender"
+  street: "Robot Arms Apts 42, New New York, New New York, 10001"
+  country: "Planet Earth"
+  phone: "797675345"
+
+# Bender's pre-seeded payment card.
+card:
+  masked: "************6208"
+  cardholder: "Bender"
+  expiry: "2/2081"
+
+delivery_options:
+  - name: "One Day Delivery"
+    price_text: "0.99¤"
+    duration: "1 Days"
+  - name: "Fast Delivery"
+    price_text: "0.50¤"
+    duration: "3 Days"
+  - name: "Standard Delivery"
+    price_text: "0.00¤"
+    duration: "5 Days"
+
+# Three expanders visible on the payment screen.
+payment_expanders:
+  - "Add new card"
+  - "Add a coupon"
+  - "Other payment options"
+
+# Order Summary table rows (in display order). Values match the
+# substitute basket above (Apple+Raspberry+Hoodie+Berry sum).
+order_summary:
+  - row: "Items"
+    value: "60.46¤"
+  - row: "Delivery"
+    value: "0.00¤"
+  - row: "Promotion"
+    value: "0.00¤"
+  - row: "Total Price"
+    value: "60.46¤"
+
+# Pattern the post-place-order URL path id must match.
+order_id_pattern: '^[0-9a-f]+-[0-9a-f]+$'

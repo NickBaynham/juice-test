@@ -1,0 +1,22 @@
+# Juice Shop login test data.
+#
+# Anchored to the local Juice Shop instance at http://127.0.0.1:3000. The
+# "unregistered" credential is intentionally non-real: it must not resolve
+# to any seeded account. See sessions/mcp-exploration/juice-shop/login-validation_session.md
+# Assumptions section for why this is asserted in the spec.
+#
+# Real seed credentials (e.g. bender@juice-sh.op) are NOT stored here. They
+# are publicly documented in the Juice Shop users.yml; tests that need them
+# should add them under a separate key when authorized.
+
+login:
+  unregistered:
+    email: tester@example.com
+    password: a
+  malformed_emails:
+    - "@"
+    - "notanemail"
+  required_messages:
+    email: "Please provide an email address."
+    password: "Please provide a password."
+  generic_auth_failure: "Invalid email or password."

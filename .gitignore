@@ -1,0 +1,8 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Playwright MCP browser session artifacts.
+# Transient snapshots and console logs from the live MCP exploration runs;
+# referenced from the session reports for traceability but not source of truth.
+.playwright-mcp/

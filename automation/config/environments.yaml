@@ -1,0 +1,36 @@
+# Environment configuration for the SauceDemo automation framework.
+#
+# The active environment is selected by APP_ENV (default: local). Tests and
+# page objects must receive these values via the `settings` fixture; do not
+# read this file directly from a test.
+
+local:
+  base_url: https://www.saucedemo.com
+  api_url: ""
+  browser: chromium
+  headless: false
+  test_data_path: test_data/local
+
+dev:
+  base_url: https://www.saucedemo.com
+  api_url: ""
+  browser: chromium
+  headless: true
+  test_data_path: test_data/dev
+
+qa:
+  base_url: https://www.saucedemo.com
+  api_url: ""
+  browser: chromium
+  headless: true
+  test_data_path: test_data/qa
+
+# OWASP Juice Shop — a second app under test that lives alongside SauceDemo.
+# The Juice Shop fixtures in conftest.py load this env explicitly via
+# ``load_settings("juice_shop_local")``, so it is used regardless of APP_ENV.
+juice_shop_local:
+  base_url: http://127.0.0.1:3000
+  api_url: http://127.0.0.1:3000
+  browser: chromium
+  headless: false
+  test_data_path: test_data/juice_shop_local
